@@ -1444,3 +1444,260 @@
     width: 100%;
   }
 }
+
+/* ---- BrowseMenu: search and the course map, from the top bar of every page ---- */
+/* the search-field look on Home: a button that opens the same dialog */
+.browseField {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 560px;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.homeHead {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .homeHead {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
+    align-items: end;
+  }
+}
+
+/* the narrowest phones: the mark alone, so the bar's controls fit */
+@media (max-width: 360px) {
+  .brandName {
+    display: none;
+  }
+}
+
+.browseField:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* the bar's main navigation control: outlined, so it does not read as one more quiet utility */
+.browseButton {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.browseCourse > summary .eyebrow {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* topics carry the list; their practices sit under them, lighter */
+.browseChapter > ul > li > .browseLink {
+  font-weight: 600;
+}
+
+.browse {
+  width: min(640px, 100vw - 2 * var(--space-4));
+  max-height: min(720px, 100dvh - 2 * var(--space-5));
+  margin: var(--space-5) auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+}
+
+.browse::backdrop {
+  background: rgba(20, 14, 8, 0.45);
+}
+
+.browse[open] {
+  display: flex;
+}
+
+.browseBox {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.browseHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.browseInput {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  /* 16 px at least: iOS zooms the page on a smaller field */
+  font: inherit;
+  font-size: max(16px, var(--text-base));
+}
+
+.browseBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-2) var(--space-3) var(--space-4);
+}
+
+.browseNote {
+  margin: var(--space-4) var(--space-2);
+  color: var(--text-muted);
+}
+
+.browseHits,
+.browseTree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.browseHit {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.browseHit:hover,
+.browseLink:hover,
+.browseTree summary:hover {
+  background: var(--accent-soft);
+}
+
+.browseHitTitle {
+  font-weight: 650;
+}
+
+.browseHitMeta {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.browseTree summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  list-style: none;
+}
+
+.browseTree summary::-webkit-details-marker {
+  display: none;
+}
+
+/* the open/closed chevron, at the end of the row */
+.browseTree summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline-start: auto;
+  border: solid var(--text-muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.browseTree details[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.browseCourse > summary {
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.browseChapter > summary {
+  font-weight: 650;
+}
+
+.browseCourse > :not(summary) {
+  margin-inline-start: var(--space-3);
+}
+
+.browseChapter > ul {
+  margin-inline-start: var(--space-3);
+}
+
+.browseLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 40px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.browseCourse > .browseLink {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.browsePractice {
+  margin-inline-start: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* where you are: weight and a bar, not colour alone */
+.browseLink[aria-current="page"] {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+
+.browseSoon {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  /* phones: a full-screen sheet */
+  .browse {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+  /* the bar keeps room for the back label: the mark alone stands for the name beside it */
+  .barInner:has(.back) .brandName {
+    display: none;
+  }
+  .browseButton {
+    padding: 0 var(--space-2);
+  }
+}

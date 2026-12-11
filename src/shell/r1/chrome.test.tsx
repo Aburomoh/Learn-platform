@@ -23,6 +23,8 @@ describe("TopBar", () => {
     expect(imgs[1]).toHaveAttribute("src", product.brand.logo.icon);
     for (const img of imgs) expect(img).toHaveAttribute("alt", "");
     expect(screen.getByRole("button", { name: "Profile and settings" })).toBeInTheDocument();
+    // Browse (search and the course map) is on every page's bar; its dialog stays closed, nothing fetched
+    expect(screen.getByRole("button", { name: "Browse and search all topics" })).toHaveAttribute("aria-haspopup", "dialog");
     expect(screen.queryByRole("navigation")).toBeNull(); // no breadcrumb trail
   });
 

@@ -11,6 +11,7 @@ import { resolveMessage } from "@/tutor/messages";
 import { TutorCard } from "@/tutor/ui/TutorCard";
 import { product } from "../../../config/product";
 import { courseAction, type PrimaryAction as NextAction } from "../primaryAction";
+import { BrowseMenu } from "./BrowseMenu";
 import { PageHeading } from "./PageHeading";
 import { PrimaryAction, effortLine } from "./PrimaryAction";
 import { LineText, RowActionLink, UiText, useUiText, type UiLine } from "./uiText";
@@ -88,11 +89,15 @@ export function HomeNext({ courses, share }: { courses: Course[]; share?: ReactN
 
   return (
     <div className={`${styles.column} ${styles.bands}`} style={ready ? undefined : { visibility: "hidden" }} aria-busy={!ready} data-home={returning ? "returning" : "first"}>
-      {returning ? (
-        <PageHeading eyebrow={<UiText k="ui.home.welcome-back" />} title={<UiText k={finishedAll ? "ui.home.finished-all" : "ui.home.pick-up"} />} />
-      ) : (
-        <PageHeading eyebrow={product.tagline} title={<UiText k="ui.home.start-here" />} route={<UiText k="ui.home.first-route" vars={{ owner: product.owner.displayName }} />} />
-      )}
+      {/* "I want one specific thing": straight to any topic or practice, beside the heading (under it on phones) */}
+      <div className={styles.homeHead}>
+        {returning ? (
+          <PageHeading eyebrow={<UiText k="ui.home.welcome-back" />} title={<UiText k={finishedAll ? "ui.home.finished-all" : "ui.home.pick-up"} />} />
+        ) : (
+          <PageHeading eyebrow={product.tagline} title={<UiText k="ui.home.start-here" />} route={<UiText k="ui.home.first-route" vars={{ owner: product.owner.displayName }} />} />
+        )}
+        <BrowseMenu variant="field" />
+      </div>
 
       <section className={styles.panel} aria-labelledby="next-h">
         <div className={styles.panelMain}>

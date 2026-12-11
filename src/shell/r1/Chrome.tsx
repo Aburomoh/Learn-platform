@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { product } from "../../../config/product";
+import { BrowseMenu } from "./BrowseMenu";
 import { LanguageToggle } from "./LanguageToggle";
 import { PrimaryAction, type ActionLink } from "./PrimaryAction";
 import { ProfileMenu } from "./ProfileMenu";
@@ -9,8 +10,8 @@ import styles from "./r1.module.css";
 
 /**
  * Top bar (R1 redesign §8): the mark and the product name (both from config), an optional quiet
- * "back" link, the `EN | عربي` language control (ADR-0011) and the profile button. No breadcrumb
- * trail; the page's eyebrow says where you are.
+ * "back" link, Browse (search and the course map, on every page), the `EN | عربي` language control
+ * (ADR-0011) and the profile button. No breadcrumb trail here; the location line says where you are.
  */
 export function TopBar({ back }: { back?: ActionLink }) {
   return (
@@ -34,6 +35,8 @@ export function TopBar({ back }: { back?: ActionLink }) {
           </Link>
         )}
         <span className={styles.spacer} />
+        {/* the way to any topic from any page: search and the whole course map */}
+        <BrowseMenu />
         <LanguageToggle />
         <ProfileMenu />
       </div>
