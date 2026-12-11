@@ -148,6 +148,23 @@ export const en = {
   "ui.nav.all-courses": "All courses",
   "ui.nav.courses-moved": "The courses are listed on the home page.",
   "ui.nav.go-courses": "Go to the courses",
+  // Browse: search and the course map, in the top bar of every page
+  "ui.browse.button": "Browse",
+  "ui.browse.open": "Browse and search all topics",
+  "ui.browse.field": "Find a topic or practice",
+  "ui.browse.placeholder": "Search courses, topics and practices",
+  "ui.browse.close": "Close",
+  "ui.browse.map": "All courses and topics",
+  "ui.browse.loading": "Loading the course map…",
+  "ui.browse.failed": "The course map could not be loaded.",
+  "ui.browse.none": "Nothing matches. Try one shorter word.",
+  "ui.browse.course-page": "Course page",
+  "ui.browse.soon": "coming soon",
+  "ui.browse.step": "includes {label}",
+  "ui.browse.kind.course": "Course",
+  "ui.browse.kind.chapter": "Chapter",
+  "ui.browse.kind.topic": "Topic",
+  "ui.browse.kind.practice": "Practice",
 
   // component sentences that used to be built in code (ADR-0011 §6): whole sentences, one per
   // count form (`.one` / `.other`; Arabic may add `.zero` `.two` `.few` `.many`), `{n}` the count
