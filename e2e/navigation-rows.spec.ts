@@ -34,11 +34,10 @@ for (const [width, height] of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 
-  test(`topic page at ${width}: 'Practices:' line, two-line practice rows with kind words and steps, actions that name the practice (#673)`, async ({ page }) => {
+  test(`topic page at ${width}: two-line practice rows with kind words and steps, each row one button that names its practice (#673)`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/courses/ecet111/binary-arithmetic/");
     await expect(page.locator("[aria-busy='true']")).toHaveCount(0);
-    await expect(page.getByText(/^Practices: Binary addition · 1's and 2's complement · Subtraction by 2's complement/)).toBeVisible();
     await expect(page.locator("[data-primary-action]")).toHaveText(/^Start · Binary addition/);
     await expect(page.getByText("Recommended next")).toBeVisible();
     const rows = page.getByRole("region", { name: "Practices in this topic" }).getByRole("listitem");
@@ -48,7 +47,18 @@ for (const [width, height] of [
     const sub = rows.filter({ hasText: "Subtraction by 2's complement" }).first();
     await expect(sub).toContainText("Step-by-step division");
     await expect(sub).toContainText("→");
-    await expect(sub.getByRole("link", { name: /^Start · Subtraction by 2's complement/ })).toHaveAttribute("href", /\/binary-arithmetic\/subtraction-positive\/?$/);
+    const start = sub.getByRole("link", { name: /^Start · Subtraction by 2's complement/ });
+    await expect(start).toHaveAttribute("href", /\/binary-arithmetic\/subtraction-positive\/?$/);
+    // it looks like a button (a border) and shows the verb alone; a click anywhere on the row follows it
+    await expect(start).toHaveText(/^Start\s*→$/);
+    expect(await start.evaluate((a) => getComputedStyle(a).borderTopWidth)).not.toBe("0px");
+    await sub.click({ position: { x: 24, y: 24 } });
+    await expect(page).toHaveURL(/\/binary-arithmetic\/subtraction-positive\/?$/);
+    // under the practice: the one before and the one after
+    await expect(page.locator("a[rel='prev']")).toHaveText(/Previous · 1's and 2's complement/);
+    await page.locator("a[rel='next']").click();
+    await expect(page).toHaveURL(/\/binary-arithmetic\/[^/]+\/?$/);
+    await expect(page.locator("a[rel='prev']")).toHaveText(/Previous · Subtraction by 2's complement/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 }

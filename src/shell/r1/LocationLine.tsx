@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useUiText } from "./uiText";
+import { UiText, useUiText } from "./uiText";
 import styles from "./r1.module.css";
 
 export interface Crumb {
   label: string;
+  /** A catalogue key for a label that is a chrome string ("All courses"), read through the Arabic layer; titles have none. */
+  k?: string;
   /** Absent for the current place (plain text, `aria-current`). */
   href?: string;
 }
@@ -36,12 +38,12 @@ export function LocationLine({ segments }: { segments: Crumb[] }) {
           <li key={`${i}-${s.label}`} className={styles.locationItem} data-collapsed={i < collapsed ? "" : undefined}>
             {i > 0 && (
               <span aria-hidden="true" className={styles.locationSep}>
-                {" · "}
+                {" / "}
               </span>
             )}
             {s.href ? (
               <Link href={s.href} className={styles.locationLink}>
-                {s.label}
+                {s.k ? <UiText k={s.k} /> : s.label}
               </Link>
             ) : (
               <span className={styles.locationHere} aria-current="page">

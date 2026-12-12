@@ -32,7 +32,7 @@ describe("TopicNext", () => {
     expect(steps.every((s) => s.getAttribute("data-state") === "todo")).toBe(true);
   });
 
-  it("visited only, or explained only: Start, every step not started, the row says Up next (ADR-0013)", () => {
+  it("visited only, or explained only: Start, every step not started, the row is the up-next one (ADR-0013)", () => {
     act(() => {
       store().set((p) => markExplained(startActivity(p, first.id), first.id));
     });
@@ -41,7 +41,7 @@ describe("TopicNext", () => {
     expect(document.querySelector("[data-action]")).toHaveAttribute("data-action", "start");
     const steps = within(screen.getByRole("list", { name: /^Challenges/ })).getAllByRole("listitem");
     expect(steps.every((s) => s.getAttribute("data-state") === "todo")).toBe(true);
-    if (topic.activities.length > 1) expect(screen.getByText("Up next")).toBeInTheDocument();
+    if (topic.activities.length > 1) expect(document.querySelector("[data-up-next]")).toHaveAttribute("data-status", "start");
   });
 
   it("started: Continue, finished challenges done and the next one current", () => {
@@ -71,10 +71,9 @@ describe("TopicNext", () => {
       const labels = a.questions.map((q) => q.label).filter(Boolean);
       if (labels.length > 1) expect(rows[i]).toHaveTextContent(labels.join(" → "));
     }
-    // the practice the page button is about is marked "Up next" and has no second button
+    // the practice the page button is about is the up-next row, with its own button
     expect(rows[1]).toHaveAttribute("data-up-next", "true");
-    expect(within(rows[1]).queryByRole("link")).toBeNull();
-    expect(rows[1]).toHaveTextContent("Up next");
+    expect(within(rows[1]).getByRole("link", { name: `Start · ${topic.activities[1].title}` })).toBeInTheDocument();
     // and the steps say which practice they belong to
     expect(screen.getByRole("list", { name: `Challenges of ${topic.activities[1].title}` })).toBeInTheDocument();
     // the page button has moved on to the topic's next practice

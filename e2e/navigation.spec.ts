@@ -49,12 +49,13 @@ for (const [width, height] of [
   });
 }
 
-test("Home course rows: each course has its own Start / Continue naming its practice, plus Open course; the catalogue is #courses (#675, QW9)", async ({ page }) => {
+test("Home course cards: Open course on each, plus Continue naming its practice once in progress; the catalogue is #courses (#675, QW9)", async ({ page }) => {
   await openHome(page);
   const rows = page.locator("#courses li");
   await expect(rows).toHaveCount(2);
-  await expect(rows.nth(0).getByRole("link", { name: /^Start · Place value and base → decimal/ })).toHaveAttribute("href", /\/courses\/ecet111\/place-value\/place-value\/?$/);
-  await expect(rows.nth(1).getByRole("link", { name: /^Start · / })).toHaveAttribute("href", /\/courses\/cpet181\//);
+  // a first visit chooses a course first: one link on each card, and a click anywhere on the card opens the course
+  await expect(rows.nth(0).getByRole("link")).toHaveCount(1);
+  await expect(rows.nth(1).getByRole("link", { name: /^Open course/ })).toHaveAttribute("href", /\/courses\/cpet181\/?$/);
   await expect(rows.nth(0).getByRole("link", { name: /^Open course/ })).toHaveAttribute("href", /\/courses\/ecet111\/?$/);
 
   // returning: the course in progress says Continue · its practice; the other still says Start

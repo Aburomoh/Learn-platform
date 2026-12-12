@@ -26,7 +26,7 @@ export function TopBar({ back }: { back?: ActionLink }) {
           <span className={styles.brandName}>{product.name}</span>
         </Link>
         {back && (
-          <Link href={back.href} className={styles.back}>
+          <Link href={back.href} className={styles.back} data-back>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={styles.utilIcon}>
               <path d="M19 12H5M11 6l-6 6 6 6" />
             </svg>
@@ -96,7 +96,7 @@ const ROW_PRACTICES = 4;
 
 /**
  * One topic on the course page: a plain surface with a visual, the title and route, a status
- * line and one button. The row itself is never the click target.
+ * line and one button. The whole row is the click target: the button's link is stretched over it.
  */
 export function TopicRow({ title, href, route, status, statusMuted = false, completed = false, visual, reserveVisual = false, action, emphasis = "quiet", practices, caption }: TopicRowProps) {
   return (
@@ -154,7 +154,7 @@ export function TopicRow({ title, href, route, status, statusMuted = false, comp
         {emphasis === "primary" ? (
           <PrimaryAction primary={action} size="row" caption={caption} />
         ) : (
-          <RowActionLink link={action} title={title} className={styles.quiet} />
+          <RowActionLink link={action} title={title} className={`${styles.quiet} ${styles.rowLink}`} verb />
         )}
       </div>
     </li>

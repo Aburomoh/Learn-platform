@@ -94,23 +94,19 @@ describe("HomeNext", () => {
     expect(row.textContent).not.toMatch(/started/);
   });
 
-  it("lists every course as a plain row with its own Start / Continue and a quiet 'Open course'; the catalogue is #courses (#675)", () => {
+  it("lists every course as a card whose one button opens the course; the catalogue is #courses", () => {
     render(<HomeNext courses={courses} />);
     const section = screen.getByRole("region", { name: courses.length === 1 ? "Your course" : "Your courses" });
     expect(section.id).toBe("courses");
     const rows = within(section).getAllByRole("listitem");
     expect(rows).toHaveLength(courses.length);
     expect(within(rows[0]).getByRole("link", { name: `Open course: ${course.title}` }).getAttribute("href")).toMatch(/\/courses\/ecet111\/?$/);
-    // first visit: every row starts its first practice, by name
-    for (const [i, c] of courses.entries()) {
-      const first = c.modules[0].topics[0].activities[0];
-      const link = within(rows[i]).getByRole("link", { name: `Start · ${first.title}: ${c.title}` });
-      expect(link).toHaveTextContent(`Start · ${first.title}`);
-      expect(link.getAttribute("href")).toMatch(new RegExp(`^/courses/${c.id}/${c.modules[0].topics[0].id}/${first.id}/?$`));
-    }
+    // first visit: a card has that one link (the course page recommends the first step), and the courses come before the recommended step
+    for (const row of rows) expect(within(row).getAllByRole("link")).toHaveLength(1);
+    expect(section.compareDocumentPosition(document.querySelector("[data-primary-action]")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("returning: the row of the course in progress says Continue · its practice; the other course still says Start (#675)", () => {
+  it("returning: the row of the course in progress says Continue · its practice; the other course only opens", () => {
     const other = courses.find((c) => c.id !== course.id)!;
     act(() => {
       getProgressStore(course.offeringId).set((p) => completeQuestion(startActivity(p, practice.id), practice.id, practice.questions[0].id));
@@ -121,7 +117,9 @@ describe("HomeNext", () => {
     expect(row(course).getAttribute("data-action")).toBe("continue");
     expect(within(row(course) as HTMLElement).getByRole("link", { name: `Continue · ${practice.title}: ${course.title}` }).getAttribute("href")).toMatch(new RegExp(`^/courses/${course.id}/${firstTopic.id}/${practice.id}/?$`));
     expect(row(other).getAttribute("data-action")).toBe("start");
-    expect(within(row(other) as HTMLElement).getByRole("link", { name: /^Start · / })).toBeInTheDocument();
+    expect(within(row(other) as HTMLElement).getAllByRole("link")).toHaveLength(1);
+    // a returning student picks up first: the panel's button comes before the courses
+    expect(section.compareDocumentPosition(document.querySelector("[data-primary-action]")!) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
     // the label is the shared catalogue's, filled with the practice title
     expect(rowActionLabel(courseAction(course, getProgressStore(course.offeringId).get()))).toBe(`Continue · ${practice.title}`);
   });

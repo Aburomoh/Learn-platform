@@ -47,6 +47,22 @@ export function ActionText({ link }: { link: ActionLink }) {
   return <SupportiveText template={link.template} vars={link.vars} inline />;
 }
 
+/**
+ * The verb of an action label ("Start · Binary addition" → "Start"), for a button on a row whose
+ * title already names the target; the link's accessible name keeps the whole label.
+ * shortcut: reads the "verb · {title}" shape of the catalogue labels (English and Arabic); give the verbs their own keys if a label ever breaks it.
+ */
+export function ActionVerb({ link }: { link: ActionLink }) {
+  const { translate } = useArabic();
+  const text = (link.template ? translate(link.template) : link.label).split(" · ")[0];
+  if (!isArabic(text)) return <>{text}</>;
+  return (
+    <span dir="rtl" lang="ar" className={`${l10n.ar} ${l10n.inline}`}>
+      {text}
+    </span>
+  );
+}
+
 /** The label of a link, as a string, for an `aria-label`. */
 export function useActionLabel() {
   const { translate } = useArabic();
@@ -57,11 +73,11 @@ export function useActionLabel() {
  * A quiet row action ("Continue · Binary addition →") whose accessible name also says which row.
  * Used by Home's course rows and the course page's topic rows.
  */
-export function RowActionLink({ link, title, className, children }: { link: ActionLink; title: string; className?: string; children?: ReactNode }) {
+export function RowActionLink({ link, title, className, verb = false, children }: { link: ActionLink; title: string; className?: string; verb?: boolean; children?: ReactNode }) {
   const label = useActionLabel();
   return (
     <Link href={link.href} className={className} aria-label={`${label(link)}: ${title}`}>
-      <ActionText link={link} /> <span aria-hidden="true">→</span>
+      {verb ? <ActionVerb link={link} /> : <ActionText link={link} />} <span aria-hidden="true">→</span>
       {children}
     </Link>
   );

@@ -68,13 +68,13 @@ for (const [width, height] of [
       [key(ECET), JSON.stringify({ version: 1, offeringId: ECET, activities: { "decimal-to-binary": { status: "started", attempts: 0, hintsUsed: 0, independent: false, lastAt: Date.now(), explained: true } }, concepts: {} })] as const,
     );
 
-    // Home: still a first visit; the course row still says Start
+    // Home: still a first visit; the course card only opens the course
     await openHome(page);
     await expect(page.locator("[data-home]")).toHaveAttribute("data-home", "first");
     await expect(page.getByRole("heading", { level: 1, name: "Start here" })).toBeVisible();
     await expect(row(page, "ecet111")).toHaveAttribute("data-action", "start");
     await expect(row(page, "ecet111")).not.toContainText("started");
-    await expect(row(page, "ecet111").getByRole("link", { name: /^Start · / })).toBeVisible();
+    await expect(row(page, "ecet111").getByRole("link")).toHaveCount(1);
 
     // one checked answer (even a wrong one) is meaningful progress
     await page.goto(ECET_PRACTICE);

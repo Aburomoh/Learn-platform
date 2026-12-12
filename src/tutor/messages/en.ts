@@ -148,6 +148,9 @@ export const en = {
   "ui.nav.all-courses": "All courses",
   "ui.nav.courses-moved": "The courses are listed on the home page.",
   "ui.nav.go-courses": "Go to the courses",
+  "ui.nav.practice-steps": "Previous and next practice",
+  "ui.nav.previous": "Previous · {title}",
+  "ui.nav.next": "Next · {title}",
   // Browse: search and the course map, in the top bar of every page
   "ui.browse.button": "Browse",
   "ui.browse.open": "Browse and search all topics",

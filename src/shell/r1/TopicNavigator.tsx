@@ -8,14 +8,14 @@ import { kindWords, kindsOf } from "../kindWords";
 import { practiceAction } from "../primaryAction";
 import { hasMessage, pluralKey } from "@/tutor/messages";
 import { useHydrated } from "../useHydrated";
-import { ActionText, UiText, useUiText } from "./uiText";
+import { ActionVerb, UiText, useActionLabel, useUiText } from "./uiText";
 import styles from "./r1.module.css";
 
 export interface PracticeRowsProps {
   course: Course;
   topic: Topic;
   progress: Pick<OfferingProgress, "activities">;
-  /** The practice the page's filled button is about: its row has no second button ("Up next" / "In progress"). */
+  /** The practice the page's filled button is about: its row's button is filled too. */
   upNextId?: string;
   /** The practice the student is on (the practice page's navigator): marked, `aria-current="page"`, no link. */
   currentId?: string;
@@ -28,6 +28,7 @@ export interface PracticeRowsProps {
  * Challenge labels are shown for finding, never linked (step entry is S3, declared entries only).
  */
 export function PracticeRows({ course, topic, progress, upNextId, currentId }: PracticeRowsProps) {
+  const label = useActionLabel();
   return (
     <ol className={styles.practiceList}>
       {topic.activities.map((a) => {
@@ -61,11 +62,10 @@ export function PracticeRows({ course, topic, progress, upNextId, currentId }: P
               <span className={styles.upNext}>
                 <UiText k="ui.row.here" />
               </span>
-            ) : upNext ? (
-              <span className={styles.upNext}>{own.kind === "continue" ? <UiText k="ui.row.in-progress" /> : <UiText k="ui.row.up-next" />}</span>
             ) : (
-              <Link href={own.link.href} className={`${styles.quiet} ${styles.rowAction} ${styles.rowActionWrap}`}>
-                <ActionText link={own.link} /> <span aria-hidden="true">→</span>
+              // the recommended practice carries the filled button, the others an outlined one; the whole row is the target
+              <Link href={own.link.href} className={`${upNext ? `${styles.button} ${styles.buttonRow}` : styles.quiet} ${styles.rowAction} ${styles.rowLink}`} aria-label={label(own.link)}>
+                <ActionVerb link={own.link} /> <span aria-hidden="true">→</span>
               </Link>
             )}
           </li>

@@ -87,18 +87,8 @@ export function HomeNext({ courses, share }: { courses: Course[]; share?: ReactN
   const { translate } = useArabic();
   const countsArabic = isArabic(translate(messageTemplate("ui.home.topics.other")));
 
-  return (
-    <div className={`${styles.column} ${styles.bands}`} style={ready ? undefined : { visibility: "hidden" }} aria-busy={!ready} data-home={returning ? "returning" : "first"}>
-      {/* "I want one specific thing": straight to any topic or practice, beside the heading (under it on phones) */}
-      <div className={styles.homeHead}>
-        {returning ? (
-          <PageHeading eyebrow={<UiText k="ui.home.welcome-back" />} title={<UiText k={finishedAll ? "ui.home.finished-all" : "ui.home.pick-up"} />} />
-        ) : (
-          <PageHeading eyebrow={product.tagline} title={<UiText k="ui.home.start-here" />} route={<UiText k="ui.home.first-route" vars={{ owner: product.owner.displayName }} />} />
-        )}
-        <BrowseMenu variant="field" />
-      </div>
-
+  // what to do next: the one practice the resolver recommends
+  const nextPanel = (
       <section className={styles.panel} aria-labelledby="next-h">
         <div className={styles.panelMain}>
           <p className={styles.panelWhere}>
@@ -112,6 +102,7 @@ export function HomeNext({ courses, share }: { courses: Course[]; share?: ReactN
           <PrimaryAction
             primary={action.primary}
             secondary={action.secondary}
+            caption={returning ? undefined : <UiText k="ui.action.recommended" />}
             effort={
               finishedAll ? (
                 <UiText k="ui.effort.completed-all" />
@@ -133,12 +124,15 @@ export function HomeNext({ courses, share }: { courses: Course[]; share?: ReactN
           />
         </div>
       </section>
+  );
 
+  // where to go: every course as one card, the whole card the way in
+  const courseList = (
       <section id="courses" className={styles.chapter} aria-labelledby="courses-h">
         <h2 id="courses-h" className={styles.h2}>
           <UiText k={courses.length === 1 ? "ui.home.your-course" : "ui.home.your-courses"} />
         </h2>
-        <ol className={styles.topicList}>
+        <ol className={styles.courseGrid}>
           {courses.map((c) => {
             const topics = c.modules.flatMap((m) => m.topics);
             const p = progressOf(c);
@@ -146,7 +140,7 @@ export function HomeNext({ courses, share }: { courses: Course[]; share?: ReactN
             const started = topics.filter((t) => t.activities.some((a) => hasProgress(p.activities[a.id], a))).length - finished;
             const own = c.id === course.id ? action : courseAction(c, p);
             return (
-              <li key={c.id} className={styles.practiceRow} data-course={c.id} data-action={own.kind}>
+              <li key={c.id} className={`${styles.practiceRow} ${styles.courseCard}`} data-course={c.id} data-action={own.kind}>
                 <div className={styles.practiceText}>
                   <p className={styles.eyebrow}>{c.code}</p>
                   <h3 className={styles.topicTitle}>{c.title}</h3>
@@ -172,16 +166,34 @@ export function HomeNext({ courses, share }: { courses: Course[]; share?: ReactN
                   </p>
                 </div>
                 <div className={styles.rowActions}>
-                  <RowActionLink link={own.primary} title={c.title} className={`${styles.quiet} ${styles.rowAction}`} />
-                  <Link href={`/courses/${c.id}/`} className={`${styles.quiet} ${styles.rowAction}`} aria-label={t("ui.home.open-course", { title: c.title })}>
+                  <Link href={`/courses/${c.id}/`} className={`${styles.button} ${styles.buttonRow} ${styles.rowLink}`} aria-label={t("ui.home.open-course", { title: c.title })}>
                     <UiText k="ui.home.open-course-short" /> <span aria-hidden="true">→</span>
                   </Link>
+                  {/* a course in progress also offers its own Continue; a new one starts from its page */}
+                  {own.kind === "continue" && <RowActionLink link={own.primary} title={c.title} className={`${styles.quiet} ${styles.onTop}`} />}
                 </div>
               </li>
             );
           })}
         </ol>
       </section>
+  );
+
+  return (
+    <div className={`${styles.column} ${styles.bands}`} style={ready ? undefined : { visibility: "hidden" }} aria-busy={!ready} data-home={returning ? "returning" : "first"}>
+      {/* "I want one specific thing": straight to any topic or practice, beside the heading (under it on phones) */}
+      <div className={styles.homeHead}>
+        {returning ? (
+          <PageHeading eyebrow={<UiText k="ui.home.welcome-back" />} title={<UiText k={finishedAll ? "ui.home.finished-all" : "ui.home.pick-up"} />} />
+        ) : (
+          <PageHeading eyebrow={product.tagline} title={<UiText k="ui.home.start-here" />} route={<UiText k="ui.home.first-route" vars={{ owner: product.owner.displayName }} />} />
+        )}
+        <BrowseMenu variant="field" />
+      </div>
+
+      {/* a returning student picks up first; a first visit chooses a course first (the recommended step is below) */}
+      {returning ? nextPanel : courseList}
+      {returning ? courseList : nextPanel}
       {share}
     </div>
   );

@@ -61,7 +61,7 @@ test("topic page: the location line replaces the eyebrow; the course and chapter
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/courses/ecet111/binary-arithmetic/");
   const nav = page.getByRole("navigation", { name: "You are here" });
-  await expect(nav).toHaveText(/ECET 111 · Chapter 1 · Binary arithmetic/);
+  await expect(nav).toHaveText(/All courses \/ ECET 111 \/ Chapter 1 \/ Binary arithmetic/);
   await expect(nav.getByRole("link", { name: "ECET 111" })).toHaveAttribute("href", /\/courses\/ecet111\/?$/);
   await expect(nav.getByRole("link", { name: "Chapter 1" })).toHaveAttribute("href", /#chapter-chapter-1$/);
   await expect(nav.getByText("Binary arithmetic")).toHaveAttribute("aria-current", "page");

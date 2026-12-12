@@ -6,7 +6,7 @@ import { LocationLine } from "@/shell/r1/LocationLine";
 import { chapterShort } from "@/shell/location";
 import styles from "@/shell/r1/r1.module.css";
 import { Notation } from "@/interactions/shared/Notation";
-import { UiText } from "@/shell/r1/uiText";
+import { resolveMessage } from "@/tutor/messages";
 
 type Params = { course: string; topic: string };
 
@@ -32,19 +32,15 @@ export default async function TopicPage({ params }: { params: Promise<Params> })
 
   // Where am I (epic #670, #674): the location line, course and chapter linked, this topic plain.
   const location = [
+    { label: resolveMessage("ui.nav.all-courses"), href: "/#courses", k: "ui.nav.all-courses" },
     { label: course.code, href: `/courses/${course.id}/` },
     { label: chapterShort(chapter.title), href: `/courses/${course.id}/#chapter-${chapter.id}` },
     { label: topic.title },
   ];
-  // A topic of several practices names them (epic #670, QW6); a one-practice topic names that
-  // practice's challenges in order (unlabeled challenges are left out).
+  // A one-practice topic names its challenges in order (unlabeled ones are left out); a topic of
+  // several practices says what it is about: the practices are listed with their buttons below.
   const labels = topic.activities[0].questions.map((q) => q.label).filter(Boolean);
-  const route =
-    topic.activities.length > 1
-      ? <UiText k="ui.topic.practices" vars={{ titles: topic.activities.map((a) => a.title).join(" · ") }} />
-      : labels.length > 1
-        ? `Today: ${labels.join(" → ")}`
-        : topic.summary;
+  const route = topic.activities.length === 1 && labels.length > 1 ? `Today: ${labels.join(" → ")}` : topic.summary;
   const tutor = { course, messageKey: "page.topic.intro" } as const;
 
   return (
