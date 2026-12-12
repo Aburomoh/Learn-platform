@@ -8,6 +8,8 @@ import { chapterShort } from "@/shell/location";
 import shell from "@/shell/r1/r1.module.css";
 import { KindLogicGate } from "@/kinds/logicGate";
 import { ActivityRunner } from "@/stage/ActivityRunner";
+import { resolveMessage } from "@/tutor/messages";
+import { PracticeNav } from "@/shell/r1/PracticeNav";
 import { ResumeScript } from "@/stage/ResumeScript";
 import { PreInputScript } from "@/stage/PreInputScript";
 
@@ -34,6 +36,7 @@ export default async function ActivityPage({ params }: { params: Promise<Params>
   const chapter = course.modules.find((m) => m.topics.some((t) => t.id === topic.id));
   // Where am I (epic #670, #674): course · chapter · topic, each a link; then the practice's name
   const location = [
+    { label: resolveMessage("ui.nav.all-courses"), href: "/#courses", k: "ui.nav.all-courses" },
     { label: course.code, href: `/courses/${course.id}/` },
     ...(chapter ? [{ label: chapterShort(chapter.title), href: `/courses/${course.id}/#chapter-${chapter.id}` }] : []),
     { label: topic.title, href: `/courses/${course.id}/${topic.id}/` },
@@ -57,6 +60,8 @@ export default async function ActivityPage({ params }: { params: Promise<Params>
         <KindLogicGate kinds={activity.questions.flatMap((q) => q.variants.map((v) => v.spec.kind))}>
           <ActivityRunner course={course} topic={topic} activity={activity} />
         </KindLogicGate>
+        {/* the practice before and the one after, across topics: moving on never needs the map */}
+        <PracticeNav course={course} topic={topic} activity={activity} />
       </main>
       <Footer demo={activity.authority === "DEMO"} />
     </>

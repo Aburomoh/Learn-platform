@@ -56,11 +56,15 @@ describe("TopicNavigator", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("PracticeRows: the up-next row has no second button on the topic page; the current row is only for the navigator", () => {
+  it("PracticeRows: the up-next row carries the filled button, the others an outlined one, each named in full; the current row is only for the navigator", () => {
     render(<PracticeRows course={course} topic={multi} progress={{ activities: {} }} upNextId={multi.activities[0].id} />);
     const rows = screen.getAllByRole("listitem");
-    expect(rows[0]).toHaveTextContent("Up next");
     expect(rows[0]).not.toHaveAttribute("aria-current");
-    expect(within(rows[1]).getByRole("link")).toBeInTheDocument();
+    for (const [i, a] of multi.activities.entries()) {
+      const link = within(rows[i]).getByRole("link", { name: `Start · ${a.title}` });
+      // the row's title names the practice, so the button shows the verb alone
+      expect(link.textContent).toMatch(/^Start\s*→$/);
+      expect(link.className.includes("button")).toBe(i === 0);
+    }
   });
 });

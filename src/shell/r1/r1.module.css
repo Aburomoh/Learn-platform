@@ -74,16 +74,22 @@
   height: 18px;
 }
 
+/* the second button of the system: outlined. Every link that acts is one of the two buttons. */
 .quiet {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-1);
   min-height: var(--touch-min);
-  padding: 0 var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--accent);
   border-radius: var(--radius-md);
+  background: var(--surface);
   color: var(--accent);
   font-weight: 650;
+  line-height: 1.3;
   text-decoration: none;
+  box-shadow: var(--shadow-1);
 }
 
 .quiet:hover {
@@ -392,11 +398,20 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  min-height: var(--touch-min);
+  min-height: 40px;
   min-width: 0;
-  color: var(--text-muted);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
   font-size: var(--text-sm);
+  font-weight: 600;
   text-decoration: none;
+}
+
+.back:hover {
+  border-color: var(--accent);
 }
 
 .back span {
@@ -425,10 +440,10 @@
   min-height: var(--touch-min);
   min-width: var(--touch-min);
   padding: 0 var(--space-2);
-  border: 0;
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--text-muted);
+  background: var(--surface);
+  color: var(--text);
   font-size: var(--text-sm);
   line-height: 1;
   cursor: pointer;
@@ -485,10 +500,10 @@
   min-width: var(--touch-min);
   justify-content: center;
   padding: 0 var(--space-3);
-  border: 0;
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--text-muted);
+  background: var(--surface);
+  color: var(--text);
   font-size: var(--text-sm);
   cursor: pointer;
 }
@@ -692,24 +707,6 @@
   color: var(--text-muted);
 }
 
-/* the row link names its practice, so it may wrap (after `.rowAction`'s nowrap in specificity) */
-.practiceList .rowActionWrap {
-  display: inline-block;
-  padding-block: calc((var(--touch-min) - 1.4em) / 2);
-  line-height: 1.4;
-  white-space: normal;
-  text-align: right;
-}
-
-/* on phones the row links sit under the text, flush with it (QA note on #682): no inline padding */
-@media (max-width: 640px) {
-  .practiceList .rowActionWrap,
-  .rowActions .rowAction {
-    padding-inline: 0;
-    text-align: left;
-  }
-}
-
 .topicStatus {
   display: inline-flex;
   align-items: center;
@@ -835,15 +832,16 @@
 .locationLink {
   color: var(--accent);
   font-weight: 650;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   min-height: var(--touch-min);
   display: inline-flex;
   align-items: center;
 }
 
 .locationLink:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
 }
 
 .locationHere {
@@ -857,9 +855,10 @@
 
 .locationButton {
   min-width: var(--touch-min);
-  min-height: var(--touch-min);
+  min-height: 36px;
+  margin-inline-end: var(--space-2);
   padding: 0 var(--space-2);
-  border: 0;
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: none;
   color: var(--accent);
@@ -893,8 +892,12 @@
 .navigatorSummary {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-height: var(--touch-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   color: var(--accent);
   font-weight: 650;
   cursor: pointer;
@@ -1302,16 +1305,9 @@
 .rowActions {
   flex: none;
   display: grid;
-  gap: var(--space-1);
+  gap: var(--space-2);
   min-width: 0;
   max-width: 100%;
-}
-
-.rowActions .rowAction {
-  display: inline-block;
-  padding-block: calc((var(--touch-min) - 1.4em) / 2);
-  line-height: 1.4;
-  white-space: normal;
 }
 
 @media (min-width: 641px) {
@@ -1699,5 +1695,95 @@
   }
   .browseButton {
     padding: 0 var(--space-2);
+  }
+}
+
+/* ---- one way to move (owner, 2026-12-12): a row is its button's target, and buttons look like buttons ---- */
+/* a row or card with a button is clickable as a whole: the button's link is stretched over it */
+.topicRow,
+.practiceRow {
+  position: relative;
+}
+
+.rowLink::after,
+.topicRow [data-primary-action]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.practiceRow:has(.rowLink) {
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+
+.practiceRow:has(.rowLink):hover {
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-1);
+}
+
+.topicRow:hover .titleLink {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* a second link inside a clickable row stays its own target */
+.titleLink,
+.onTop {
+  position: relative;
+  z-index: 1;
+}
+
+/* Home: the courses as cards, two across from 900 px; the button sits at the foot of its card */
+.courseGrid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.courseCard {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-1);
+}
+
+.courseCard .practiceText {
+  flex: none;
+  align-content: start;
+}
+
+.courseCard .rowActions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: none;
+  justify-items: start;
+  text-align: start;
+}
+
+@media (min-width: 900px) {
+  .courseGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* under a practice: previous on the left, next on the right */
+.practiceNav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .practiceNav > * {
+    flex: 1 1 100%;
+  }
+  .courseCard .rowActions > * {
+    flex: 1 1 100%;
   }
 }

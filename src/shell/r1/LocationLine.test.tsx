@@ -24,7 +24,7 @@ describe("LocationLine (epic #670, #674)", () => {
     ]);
     expect(within(nav).getByText("Subtraction by 2's complement")).toHaveAttribute("aria-current", "page");
     // real spaces around the separators: copied text and text matchers read the line as written
-    expect(nav.textContent).toContain("ECET 111 · Chapter 1 · Binary arithmetic · Subtraction by 2's complement");
+    expect(nav.textContent).toContain("ECET 111 / Chapter 1 / Binary arithmetic / Subtraction by 2's complement");
   });
 
   it("marks all but the two nearest segments as collapsed (phones hide them) until the … button opens the whole path", async () => {

@@ -29,10 +29,12 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
   const course = getCourse(courseId);
   if (!course) notFound();
 
+  const allCourses = { label: resolveMessage("ui.nav.all-courses"), href: "/#courses", template: messageTemplate("ui.nav.all-courses") };
+
   return (
     <PageFrame
       // the way up from a course is Home's catalogue (epic #670, owner refinement 2: no Courses page)
-      back={{ label: resolveMessage("ui.nav.all-courses"), href: "/#courses", template: messageTemplate("ui.nav.all-courses") }}
+      back={allCourses}
       demo={course.authority === "DEMO"}
       aside={
         <ChapterIndex course={course}>

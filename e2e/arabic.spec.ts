@@ -30,13 +30,9 @@ test("عربي at 390: a topic page of eight practices and Home never overflow s
   expect(await overflow()).toBeLessThanOrEqual(0);
   await page.goto("/courses/ecet111/binary-arithmetic/");
   await expect(page.locator("h1")).toContainText("Binary arithmetic");
-  await expect(page.locator("main")).toContainText("التمارين:");
+  // the row buttons carry the Arabic verb alone (the row's title names the practice)
+  await expect(page.locator("#practices li a").first()).toHaveText(/^ابدأ\s*→$/);
   expect(await overflow()).toBeLessThanOrEqual(0);
-  // the list is not a nowrap pair: it wraps over several lines
-  const line = page.locator("main").getByText(/التمارين:/).first();
-  const box = (await line.boundingBox())!;
-  expect(box.width).toBeLessThanOrEqual(390);
-  expect(box.height).toBeGreaterThan(40);
 });
 
 test("EN | عربي: applies at once, persists across pages and a reload, Arabic is RTL text only", async ({ page }) => {
